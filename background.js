@@ -29,13 +29,18 @@ async function handleCheck(details) {
     apiHit = await checkWithGoogle(url);
   } catch (e) {}
 
+if (localReasons.length > 0 || apiHit) {
+
   if (apiHit) {
     await setCachedBad(domain);
-    blockSite(details.tabId, url, [
-      ...localReasons,
-      "Flagged by Google Safe Browsing"
-    ]);
   }
+
+  blockSite(details.tabId, url, [
+    ...localReasons,
+    ...(apiHit ? ["Flagged by Google Safe Browsing"] : [])
+  ]);
+}
+
 }
 
 /* ---------- HELPERS ---------- */
