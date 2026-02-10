@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Phishing Blocker",
+  "version": "1.1",
+  "description": "Blocks suspected phishing websites with clear reasons.",
+
+  "action": {
+    "default_popup": "stats.html"
+  },
+
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage"
+  ],
+
+ "background": {
+  "service_worker": "background.js",
+  "type": "module"
+}
+}
+
+
